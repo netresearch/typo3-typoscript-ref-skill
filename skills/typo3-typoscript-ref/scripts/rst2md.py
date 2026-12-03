@@ -188,7 +188,7 @@ def _skip_directive_block(lines: list, start: int) -> int:
     return i
 
 
-def _get_header_char(line: str) -> str:
+def _get_header_char(line: str) -> str | None:
     """Check if a line is a section underline/overline. Returns the char or None."""
     stripped = line.strip()
     if len(stripped) < 3:

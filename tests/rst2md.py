@@ -23,6 +23,7 @@ SCRIPT = ROOT / "skills" / "typo3-typoscript-ref" / "scripts" / "rst2md.py"
 sys.dont_write_bytecode = True
 
 spec = importlib.util.spec_from_file_location("rst2md", SCRIPT)
+assert spec is not None and spec.loader is not None, f"cannot load {SCRIPT}"
 rst2md = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rst2md)
 
