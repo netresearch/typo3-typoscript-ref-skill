@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 
 # TYPO3 TypoScript Reference Skill
 
@@ -251,7 +251,7 @@ In CI, `tests.yml` (Skill Tests) runs every `tests/**/*.sh` and `tests/**/*.py` 
 
 ## Governance and policies
 
-This repository follows the Netresearch organisation policies:
+This repository follows the Lufox organisation policies:
 
 - [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved.
 - [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
@@ -269,9 +269,11 @@ Checks that run on pull requests in this repository:
 ## License
 
 MIT (code) and CC-BY-SA-4.0 (documentation content) — see `LICENSE-MIT` and
-`LICENSE-CC-BY-SA-4.0`. Copyright Netresearch DTT GmbH.
+`LICENSE-CC-BY-SA-4.0`.
+
+Copyright (c) 2026 [Lufox Digital GmbH](https://www.lufox.de/)
 
 ## Credits
 
-Developed by [Netresearch DTT GmbH](https://www.netresearch.de/) for the
+Developed by [Lufox Digital GmbH](https://www.lufox.de/) for the
 Claude Code ecosystem.
