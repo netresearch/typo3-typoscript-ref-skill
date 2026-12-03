@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # Behavioural tests for skills/typo3-typoscript-ref/scripts/lookup.sh, every
 # mode against the references shipped in this repository and a fixture cache.

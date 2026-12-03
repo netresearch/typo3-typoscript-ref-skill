@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # Behavioural tests for skills/typo3-typoscript-ref/scripts/detect-version.sh:
 # which composer file wins, how constraints map to a major version, how far up

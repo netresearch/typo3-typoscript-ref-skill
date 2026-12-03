@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 """Behavioural tests for skills/typo3-typoscript-ref/scripts/rst2md.py.
 
 Each case feeds a piece of TYPO3 reStructuredText to the converter and checks
