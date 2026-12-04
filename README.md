@@ -83,7 +83,7 @@ standards.
 ### Claude Code Marketplace
 
 ```bash
-/plugin marketplace add netresearch/claude-code-marketplace
+/plugin marketplace add lufox-digital/claude-code-marketplace
 /plugin install typo3-typoscript-ref@netresearch-claude-code-marketplace
 ```
 
@@ -93,7 +93,7 @@ Since Claude Code 2.1.157 a plugin directory under your personal skills director
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/netresearch/typo3-typoscript-ref-skill.git \
+git clone https://github.com/lufox-digital/typo3-typoscript-ref-skill.git \
   ~/.claude/skills/typo3-typoscript-ref
 ```
 
@@ -188,22 +188,22 @@ the marketplace entry in `netresearch/claude-code-marketplace` as well.
 
 ## Related skills
 
-- [typo3-docs-skill](https://github.com/netresearch/typo3-docs-skill) —
+- [typo3-docs-skill](https://github.com/lufox-digital/typo3-docs-skill) —
   TYPO3 documentation authoring
-- [typo3-conformance-skill](https://github.com/netresearch/typo3-conformance-skill)
+- [typo3-conformance-skill](https://github.com/lufox-digital/typo3-conformance-skill)
   — extension conformance checks
-- [typo3-testing-skill](https://github.com/netresearch/typo3-testing-skill) —
+- [typo3-testing-skill](https://github.com/lufox-digital/typo3-testing-skill) —
   unit and functional tests for TYPO3 extensions
-- [typo3-upgrade-effort-model-skill](https://github.com/netresearch/typo3-upgrade-effort-model-skill)
+- [typo3-upgrade-effort-model-skill](https://github.com/lufox-digital/typo3-upgrade-effort-model-skill)
   — upgrade effort estimation
-- [typo3-vite-skill](https://github.com/netresearch/typo3-vite-skill) — Vite
+- [typo3-vite-skill](https://github.com/lufox-digital/typo3-vite-skill) — Vite
   frontend pipeline for TYPO3
 
 ## Contributing
 
 Contributions are welcome via pull request. CI validates the repository via
 the reusable workflows from
-[skill-repo-skill](https://github.com/netresearch/skill-repo-skill); to run
+[skill-repo-skill](https://github.com/lufox-digital/skill-repo-skill); to run
 the same validation locally, execute `validate-skill.sh` from a checkout of
 that repository against this repo root.
 
@@ -245,24 +245,24 @@ In CI, `tests.yml` (Skill Tests) runs every `tests/**/*.sh` and `tests/**/*.py` 
 - **Composer:** `composer.json` requires `netresearch/composer-agent-skill-plugin` (constraint `*`), the Composer plugin that installs packages of type `ai-agent-skill`. No lock file is committed (the skill validator rejects `composer.lock` in skill repositories): the package is installed as a dependency of other projects, whose lock files pin it.
 - **Tests:** `bash`, `python3`, `uv` and coreutils; `gh` is replaced by a stub.
 - **Pre-commit hooks:** each hook repository in `.pre-commit-config.yaml` is pinned by `rev:`.
-- **CI:** the workflows call reusable workflows of `netresearch/skill-repo-skill`, `netresearch/.github` and `netresearch/typo3-ci-workflows` at `@main`; those pin their third-party actions by commit SHA.
+- **CI:** the workflows call reusable workflows of `lufox-digital/skill-repo-skill`, `lufox-digital/.github` and `lufox-digital/typo3-ci-workflows` at `@main`; those pin their third-party actions by commit SHA.
 - **Updates:** Renovate (`renovate.json`, preset `github>lufox-digital/renovate-config`) opens pull requests for new versions, including the pre-commit hook revisions; `auto-merge-deps.yml` enables auto-merge for Renovate and Dependabot pull requests, which GitHub merges once the required checks pass. Composer Audit and dependency review check dependency changes on pull requests.
-- **Selection:** a new dependency is added only when a script or the tooling needs it, from its upstream source (Packagist, PyPI, the tool's own repository), under a licence the organisation's [findings policy](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings) accepts.
+- **Selection:** a new dependency is added only when a script or the tooling needs it, from its upstream source (Packagist, PyPI, the tool's own repository), under a licence the organisation's [findings policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings) accepts.
 
 ## Governance and policies
 
 This repository follows the Lufox organisation policies:
 
-- [Governance](https://github.com/netresearch/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved.
-- [Roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
-- [Handling of dependency and code analysis findings](https://github.com/netresearch/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
-- [Secret management](https://github.com/netresearch/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
-- [Access roster](https://github.com/netresearch/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
+- [Governance](https://github.com/lufox-digital/.github/blob/main/GOVERNANCE.md): ownership, roles, how decisions are made and disputes resolved.
+- [Roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md): planned and explicitly excluded work for the coming year.
+- [Handling of dependency and code analysis findings](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings): thresholds, deadlines and the exception process for dependency (SCA) and static analysis (SAST) findings.
+- [Secret management](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#secret-management): how CI and release credentials are stored, accessed and rotated.
+- [Access roster](https://github.com/lufox-digital/.github/blob/main/docs/access-roster.md): who holds administrative access to this repository and the organisation.
 
 Checks that run on pull requests in this repository:
 
 - Every pull request: Skill Validation (`lint.yml`: skill structure, manifest sync, markdownlint, yamllint, actionlint, JSON syntax, ShellCheck, ruff, checkpoint schemas), Eval Validation (`eval-validate.yml`), Skill Tests (`tests.yml`), the Labeler (`labeler.yml`) and Auto-merge dependency PRs (`auto-merge-deps.yml`, which acts only on Renovate and Dependabot pull requests); configured outside the workflows: SonarCloud; on pull requests to `main` that are not drafts, also the CodeRabbit review and the Copilot code review that the repository ruleset requests.
-- Pull requests to `main`: `security.yml` with Composer Audit, SAST (Opengrep, `--config auto`; which findings fail the check is set by the [organisation rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast)), Betterleaks secret scanning, zizmor, dependency review (`fail-on-severity: high`) and CodeQL (Actions and Python) as the `codeql` job; Harness Verification (`harness-verify.yml`); Template Drift (`check-template-drift.yml`); and the DCO sign-off check.
+- Pull requests to `main`: `security.yml` with Composer Audit, SAST (Opengrep, `--config auto`; which findings fail the check is set by the [organisation rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast)), Betterleaks secret scanning, zizmor, dependency review (`fail-on-severity: high`) and CodeQL (Actions and Python) as the `codeql` job; Harness Verification (`harness-verify.yml`); Template Drift (`check-template-drift.yml`); and the DCO sign-off check.
 - Secret detection: Betterleaks in `security.yml`, and GitHub secret scanning with push protection, which is enabled for the repository.
 - Required for merging into `main`: Skill Validation, Eval Validation, Skill Tests, DCO and `All security checks` (the `gate` job of `security.yml`, which fails when Betterleaks, zizmor, dependency review, Composer Audit with Opengrep or CodeQL fails); commits must be signed.
 
