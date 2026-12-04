@@ -3,7 +3,7 @@
 
 # Security assurance case — typo3-typoscript-ref-skill
 
-This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). Components and data flows: [ARCHITECTURE.md](ARCHITECTURE.md).
+This document states what a user can expect from this repository in terms of security, and argues why that expectation holds. Every claim names the file that implements it. Reporting a vulnerability: see the [security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). Components and data flows: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 `references/review/security.md` is different: it is advice for reviewing the TypoScript and Fluid of the user's TYPO3 project, not a statement about this repository.
 
@@ -49,7 +49,7 @@ The repository ships no server component, no container image and no code that ru
 | A released archive is tampered with, or released from an unsigned tag | The release workflow verifies that the tag is signed and publishes a Cosign-signed `SHA256SUMS.txt` and build-provenance attestations for the archives | `.github/workflows/release.yml` (calls the skill-repo-skill release reusable) |
 | A secret is committed | Betterleaks scans every push to `main` and every pull request to `main` and fails when it finds one | `.github/workflows/security.yml` |
 | A vulnerable or malicious dependency is added | Dependency review fails a pull request to `main` on vulnerabilities of severity high or above; Composer Audit checks the Composer dependencies; Renovate proposes updates | `.github/workflows/security.yml`, `renovate.json` |
-| Insecure code or workflow patterns | Opengrep fails on the findings the [organisation rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast) names; zizmor reports workflow findings to code scanning; ShellCheck and ruff run in Skill Validation and in the pre-commit hooks | `.github/workflows/security.yml`, `.github/workflows/lint.yml`, `.pre-commit-config.yaml` |
+| Insecure code or workflow patterns | Opengrep fails on the findings the [organisation rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast) names; zizmor reports workflow findings to code scanning; ShellCheck and ruff run in Skill Validation and in the pre-commit hooks | `.github/workflows/security.yml`, `.github/workflows/lint.yml`, `.pre-commit-config.yaml` |
 | A change breaks a script unnoticed | The behavioural tests run on every pull request and push to `main` | `.github/workflows/tests.yml`, `tests/` |
 
 Which of these checks must pass before a pull request can merge is set in the branch protection of `main`, not in this repository; the README section "Governance and policies" lists the current state.
