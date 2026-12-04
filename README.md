@@ -245,7 +245,7 @@ In CI, `tests.yml` (Skill Tests) runs every `tests/**/*.sh` and `tests/**/*.py` 
 - **Composer:** `composer.json` requires `netresearch/composer-agent-skill-plugin` (constraint `*`), the Composer plugin that installs packages of type `ai-agent-skill`. No lock file is committed (the skill validator rejects `composer.lock` in skill repositories): the package is installed as a dependency of other projects, whose lock files pin it.
 - **Tests:** `bash`, `python3`, `uv` and coreutils; `gh` is replaced by a stub.
 - **Pre-commit hooks:** each hook repository in `.pre-commit-config.yaml` is pinned by `rev:`.
-- **CI:** the workflows call reusable workflows of `netresearch/skill-repo-skill`, `netresearch/.github` and `netresearch/typo3-ci-workflows` at `@main`; those pin their third-party actions by commit SHA.
+- **CI:** the workflows call reusable workflows of `lufox-digital/skill-repo-skill`, `lufox-digital/.github` and `lufox-digital/typo3-ci-workflows` at `@main`; those pin their third-party actions by commit SHA.
 - **Updates:** Renovate (`renovate.json`, preset `github>lufox-digital/renovate-config`) opens pull requests for new versions, including the pre-commit hook revisions; `auto-merge-deps.yml` enables auto-merge for Renovate and Dependabot pull requests, which GitHub merges once the required checks pass. Composer Audit and dependency review check dependency changes on pull requests.
 - **Selection:** a new dependency is added only when a script or the tooling needs it, from its upstream source (Packagist, PyPI, the tool's own repository), under a licence the organisation's [findings policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#handling-of-dependency-and-code-analysis-findings) accepts.
 
